@@ -1,0 +1,93 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "T3 Code Deck",
+	"Version": "0.1.0.0",
+	"Author": "jmarbutt",
+	"Description": "Control T3 Code agents from your Stream Deck: live thread status, one-press approvals, prompt macros and interrupts.",
+	"Category": "T3 Code Deck",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"Icon": "imgs/plugin/marketplace",
+	"URL": "https://github.com/jmarbutt/t3-code-deck",
+	"CodePath": "bin/plugin.js",
+	"SDKVersion": 3,
+	"Software": { "MinimumVersion": "7.1" },
+	"OS": [
+		{ "Platform": "mac", "MinimumVersion": "12" },
+		{ "Platform": "windows", "MinimumVersion": "10" }
+	],
+	"Nodejs": { "Version": "24", "Debug": "enabled" },
+	"UUID": "com.jmarbutt.t3codedeck",
+	"Actions": [
+		{
+			"Name": "Status",
+			"UUID": "com.jmarbutt.t3codedeck.connection",
+			"Icon": "imgs/actions/connection/icon",
+			"Tooltip": "Connection to T3 Code with running / waiting counts. Press to open T3 Code.",
+			"PropertyInspectorPath": "ui/connection.html",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/connection/key", "ShowTitle": false }]
+		},
+		{
+			"Name": "Thread",
+			"UUID": "com.jmarbutt.t3codedeck.thread",
+			"Icon": "imgs/actions/thread/icon",
+			"Tooltip": "Live status of a thread (pinned, or the Nth most active). Press to open it; hold to stop it.",
+			"PropertyInspectorPath": "ui/thread.html",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/thread/key", "ShowTitle": false }]
+		},
+		{
+			"Name": "Approve",
+			"UUID": "com.jmarbutt.t3codedeck.approve",
+			"Icon": "imgs/actions/approve/icon",
+			"Tooltip": "Approve the oldest pending permission request.",
+			"PropertyInspectorPath": "ui/approval.html",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/approve/key", "ShowTitle": false }]
+		},
+		{
+			"Name": "Deny",
+			"UUID": "com.jmarbutt.t3codedeck.deny",
+			"Icon": "imgs/actions/deny/icon",
+			"Tooltip": "Deny the oldest pending permission request.",
+			"PropertyInspectorPath": "ui/approval.html",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/deny/key", "ShowTitle": false }]
+		},
+		{
+			"Name": "Send Prompt",
+			"UUID": "com.jmarbutt.t3codedeck.prompt",
+			"Icon": "imgs/actions/prompt/icon",
+			"Tooltip": "Send a saved message to a thread, e.g. \"continue\" or \"run the tests\".",
+			"PropertyInspectorPath": "ui/prompt.html",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/prompt/key", "ShowTitle": false }]
+		},
+		{
+			"Name": "Stop",
+			"UUID": "com.jmarbutt.t3codedeck.interrupt",
+			"Icon": "imgs/actions/interrupt/icon",
+			"Tooltip": "Interrupt the most recently active run, or every running thread.",
+			"PropertyInspectorPath": "ui/interrupt.html",
+			"Controllers": ["Keypad"],
+			"States": [{ "Image": "imgs/actions/interrupt/key", "ShowTitle": false }]
+		},
+		{
+			"Name": "Approval Dial",
+			"UUID": "com.jmarbutt.t3codedeck.approvaldial",
+			"Icon": "imgs/actions/approvalDial/icon",
+			"Tooltip": "Stream Deck+: turn to browse pending requests, press to approve, tap the screen to deny.",
+			"PropertyInspectorPath": "ui/connection.html",
+			"Controllers": ["Encoder"],
+			"Encoder": {
+				"layout": "layouts/approval-dial.json",
+				"TriggerDescription": {
+					"Rotate": "Browse pending requests",
+					"Push": "Approve",
+					"Touch": "Deny"
+				}
+			},
+			"States": [{ "Image": "imgs/actions/approvalDial/key" }]
+		}
+	]
+}

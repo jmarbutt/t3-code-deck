@@ -1,0 +1,39 @@
+{
+  "name": "t3-code-deck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stream Deck plugin for T3 Code: live agent thread status, one-press approvals, prompt macros and interrupts.",
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w --watch.onEnd=\"streamdeck restart com.jmarbutt.t3codedeck\"",
+    "icons": "node scripts/render-icons.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "link": "streamdeck link com.jmarbutt.t3codedeck.sdPlugin",
+    "pack": "npm run build && streamdeck pack com.jmarbutt.t3codedeck.sdPlugin"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "^3.0.4",
+    "@elgato/utils": "^0.6.2",
+    "ws": "^8.22.1"
+  },
+  "devDependencies": {
+    "@elgato/cli": "^1.10.4",
+    "@resvg/resvg-js": "^2.6.2",
+    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-terser": "^1.0.2",
+    "@rollup/plugin-typescript": "^12.3.1",
+    "@types/node": "^24.19.2",
+    "@types/ws": "^8.18.2",
+    "rollup": "^4.67.4",
+    "tslib": "^2.9.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  }
+}

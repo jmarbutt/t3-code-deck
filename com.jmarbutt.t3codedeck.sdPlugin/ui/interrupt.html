@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Stop</title>
+		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+		<script src="common.js"></script>
+	</head>
+	<body>
+		<div id="t3-connection"></div>
+		<sdpi-item label="Stops">
+			<sdpi-select setting="scope" default="active">
+				<option value="active">Most recently active run</option>
+				<option value="all">Every running thread</option>
+			</sdpi-select>
+		</sdpi-item>
+	</body>
+</html>

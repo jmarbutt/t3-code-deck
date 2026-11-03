@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Thread</title>
+		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+		<script src="common.js"></script>
+	</head>
+	<body>
+		<div id="t3-connection"></div>
+		<sdpi-item label="Show">
+			<sdpi-select setting="mode" default="slot">
+				<option value="slot">Nth most active thread</option>
+				<option value="pinned">A specific thread</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Position">
+			<sdpi-select setting="slot" default="1">
+				<option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+				<option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
+				<option value="7">7th</option><option value="8">8th</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Thread">
+			<sdpi-select setting="threadId" datasource="t3.threads" hot-reload placeholder="Pick a thread"></sdpi-select>
+		</sdpi-item>
+		<p style="color:#9aa0ab;font-size:8pt;margin:0 8px">“Nth most active” orders threads that need you first, then running, then most recently updated, so a column of these keys works as a live board. Press to open the thread; hold for a second to stop it.</p>
+	</body>
+</html>

@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+	"id": "com.jmarbutt.t3codedeck.approval-dial",
+	"items": [
+		{ "key": "accent", "type": "bar", "rect": [0, 0, 200, 6], "value": 100, "bar_bg_c": "#1c1f26", "bar_fill_c": "#f5a623", "bar_border_c": "#1c1f26", "border_w": 0, "zOrder": 1 },
+		{ "key": "header", "type": "text", "rect": [10, 10, 180, 20], "font": { "size": 14, "weight": 700 }, "alignment": "left", "color": "#9aa0ab", "zOrder": 2 },
+		{ "key": "summary", "type": "text", "rect": [10, 34, 180, 40], "font": { "size": 17, "weight": 700 }, "alignment": "left", "text-overflow": "ellipsis", "color": "#f4f5f7", "zOrder": 2 },
+		{ "key": "thread", "type": "text", "rect": [10, 76, 180, 18], "font": { "size": 12, "weight": 500 }, "alignment": "left", "text-overflow": "ellipsis", "color": "#9aa0ab", "zOrder": 2 }
+	]
+}

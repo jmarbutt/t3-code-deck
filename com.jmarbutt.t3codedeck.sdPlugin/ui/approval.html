@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Approval</title>
+		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+		<script src="common.js"></script>
+	</head>
+	<body>
+		<div id="t3-connection"></div>
+		<sdpi-item label="Applies to">
+			<sdpi-select setting="scope" default="any">
+				<option value="any">Oldest request in any thread</option>
+				<option value="pinned">A specific thread</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Thread">
+			<sdpi-select setting="threadId" datasource="t3.threads" hot-reload placeholder="Pick a thread"></sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Approve as">
+			<sdpi-select setting="decision" default="accept">
+				<option value="accept">Allow once</option>
+				<option value="acceptForSession">Allow for this session</option>
+			</sdpi-select>
+		</sdpi-item>
+		<p style="color:#9aa0ab;font-size:8pt;margin:0 8px">“Approve as” only applies to the Approve key. Questions the agent asks still need an answer in T3 Code; these keys only handle permission requests.</p>
+	</body>
+</html>

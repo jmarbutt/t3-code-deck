@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Send Prompt</title>
+		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+		<script src="common.js"></script>
+	</head>
+	<body>
+		<div id="t3-connection"></div>
+		<sdpi-item label="Message">
+			<sdpi-textarea setting="text" rows="4" maxlength="8000" placeholder="continue"></sdpi-textarea>
+		</sdpi-item>
+		<sdpi-item label="Key label">
+			<sdpi-textfield setting="label" placeholder="defaults to the message"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="Send to">
+			<sdpi-select setting="target" default="active">
+				<option value="active">Most recently active thread</option>
+				<option value="pinned">A specific thread</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Thread">
+			<sdpi-select setting="threadId" datasource="t3.threads" hot-reload placeholder="Pick a thread"></sdpi-select>
+		</sdpi-item>
+		<p style="color:#9aa0ab;font-size:8pt;margin:0 8px">Sending never interrupts: a busy thread gets the message as its next turn.</p>
+	</body>
+</html>
