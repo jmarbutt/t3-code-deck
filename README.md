@@ -48,8 +48,11 @@ Revoke the plugin's access any time in T3 Code → **Settings → Sharing & acce
 
 The plugin connects to the same authenticated WebSocket API the T3 Code web and mobile apps use (`/ws`, orchestration protocol v2):
 
-- `orchestration.subscribeShell` streams threads, their status and pending requests.
-- `orchestration.dispatchCommand` sends messages (`run.start`-style commands), interrupts runs (`run.interrupt`) and answers permission requests (`runtime-request.respond`).
+- `POST /api/auth/websocket-ticket/rpc` exchanges the bearer token for a short-lived socket ticket.
+- `orchestration.subscribeShell` streams threads, their status and pending requests (threads that settled before today are skipped to keep the snapshot small).
+- `orchestration.getThreadProjection` fetches the text of a pending request (e.g. the command) for the Approve key.
+- `orchestration.dispatchCommand` sends messages (`message.dispatch`), stops threads (`thread.stop`) and answers permission requests (`runtime-request.respond`).
+- Thread keys open threads with `t3code://threads/<environment>/<thread>`.
 
 T3 Code's MCP server is not used because it deliberately cannot approve permission requests.
 
@@ -67,4 +70,4 @@ Logs: `com.jmarbutt.t3codedeck.sdPlugin/logs/`.
 
 ## Status
 
-Early. Built against T3 Code `0.1.7-nightly` (orchestration protocol 2). The API it uses is internal to T3 Code and may change between releases.
+Early. Known gaps: questions from the agent still have to be answered in T3 Code; each **Pair** click issues a new token (revoke old ones in Settings → Sharing & access); pairing is untested on Windows. Built against T3 Code `0.1.7-nightly` (orchestration protocol 2). The API it uses is internal to T3 Code and may change between releases.
