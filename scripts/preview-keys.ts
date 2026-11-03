@@ -2,7 +2,7 @@
 import { Resvg } from "@resvg/resvg-js";
 import { writeFileSync } from "node:fs";
 
-import { approvalKey, connectionKey, emptyThreadKey, interruptKey, promptKey, threadKey } from "../src/render/svg";
+import { approvalKey, connectionKey, emptyThreadKey, interruptKey, promptKey, threadKey, threadOpKey } from "../src/render/svg";
 
 const faces = [
 	connectionKey({ state: "connected", running: 4, waiting: 1 }),
@@ -17,6 +17,12 @@ const faces = [
 	threadKey({ title: "Build failed on CI", project: "OpusKit", status: "error" }),
 	emptyThreadKey("No thread"),
 	connectionKey({ state: "unauthorized", running: 0, waiting: 0 }),
+	threadKey({ title: "Scheduler Updates", project: "CoolFocus", status: "idle", pinned: true }),
+	threadKey({ title: "Hope First event readiness", project: "CoolFocus", status: "idle", settled: true }),
+	threadOpKey({ op: "settle", thread: "CoolFocus · Scheduler Updates" }),
+	threadOpKey({ op: "unsettle", thread: "CoolFocus · Hope First event readiness" }),
+	threadOpKey({ op: "pin", thread: "CoolFocus · Event crew guest search" }),
+	threadOpKey({ op: "unpin", thread: "CoolFocus · Scheduler Updates" }),
 ];
 const cols = 4;
 const cell = 144;

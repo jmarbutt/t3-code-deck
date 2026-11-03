@@ -80,6 +80,9 @@ export function mapThread(raw: unknown, projects: ReadonlyMap<string, ShellProje
 			updatedAt: time(raw.updatedAt),
 			activeRunId: str(raw.activeRunId),
 			archived: location === "archive" || raw.archivedAt != null || raw.deletedAt != null,
+			settled: raw.settledOverride === "settled",
+			pinned: raw.pinnedAt != null,
+			pinOrder: str(raw.pinOrderKey) ?? str(raw.pinnedAt),
 		},
 		pending,
 	};

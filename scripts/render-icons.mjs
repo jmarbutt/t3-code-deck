@@ -16,6 +16,8 @@ const glyphs = {
 	prompt: `<path d="M3 3.5 L17 10 L3 16.5 L5.5 10 Z" fill="#fff"/>`,
 	interrupt: `<rect x="4" y="4" width="12" height="12" rx="2.5" fill="#fff"/>`,
 	newThread: `<path d="M10 3 V17 M3 10 H17" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`,
+	settle: `<path d="M3 11 V16 H17 V11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 3 V12 M6.5 8.5 L10 12 L13.5 8.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+	pin: `<g transform="translate(10 10) rotate(45)"><rect x="-3.2" y="-8" width="6.4" height="6.4" rx="1.6" fill="#fff"/><rect x="-5.6" y="-2.4" width="11.2" height="2.4" rx="1.2" fill="#fff"/><path d="M0 0 V8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>`,
 	approvalDial: `<circle cx="10" cy="10" r="7.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M6.5 10.3 L9 12.8 L13.8 7.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
 };
 
@@ -29,6 +31,8 @@ const keyColors = {
 	interrupt: "#e5484d",
 	newThread: "#30a46c",
 	approvalDial: "#f5a623",
+	settle: "#30a46c",
+	pin: "#2f7cf6",
 };
 
 function png(svg, width) {

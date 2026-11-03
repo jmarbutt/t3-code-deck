@@ -37,6 +37,11 @@ export interface ThreadInfo {
 	/** The id of the in-progress run, needed to interrupt it. */
 	readonly activeRunId: string | undefined;
 	readonly archived: boolean;
+	/** Moved out of the active list ("Settle thread" in T3 Code). */
+	readonly settled: boolean;
+	readonly pinned: boolean;
+	/** Sort key within the pinned section (T3's fractional order key, else the pin time). */
+	readonly pinOrder: string | undefined;
 }
 
 export type ConnectionState =

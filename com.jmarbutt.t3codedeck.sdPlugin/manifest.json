@@ -10,12 +10,23 @@
 	"URL": "https://github.com/jmarbutt/t3-code-deck",
 	"CodePath": "bin/plugin.js",
 	"SDKVersion": 3,
-	"Software": { "MinimumVersion": "7.1" },
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
 	"OS": [
-		{ "Platform": "mac", "MinimumVersion": "12" },
-		{ "Platform": "windows", "MinimumVersion": "10" }
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		},
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
 	],
-	"Nodejs": { "Version": "24", "Debug": "enabled" },
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
 	"UUID": "com.jmarbutt.t3codedeck",
 	"Actions": [
 		{
@@ -24,17 +35,31 @@
 			"Icon": "imgs/actions/connection/icon",
 			"Tooltip": "Connection to T3 Code with running / waiting counts. Press to open T3 Code.",
 			"PropertyInspectorPath": "ui/connection.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/actions/connection/key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/connection/key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"Name": "Thread",
 			"UUID": "com.jmarbutt.t3codedeck.thread",
 			"Icon": "imgs/actions/thread/icon",
-			"Tooltip": "Live status of a thread (pinned, or the Nth most active). Press to open it; hold to stop it.",
+			"Tooltip": "Live status of a thread (pinned, Nth most active, or Nth pinned). Press to open it; hold to stop, settle or pin it.",
 			"PropertyInspectorPath": "ui/thread.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/actions/thread/key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/thread/key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"Name": "Approve",
@@ -42,8 +67,15 @@
 			"Icon": "imgs/actions/approve/icon",
 			"Tooltip": "Approve the oldest pending permission request.",
 			"PropertyInspectorPath": "ui/approval.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/actions/approve/key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/approve/key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"Name": "Deny",
@@ -51,8 +83,15 @@
 			"Icon": "imgs/actions/deny/icon",
 			"Tooltip": "Deny the oldest pending permission request.",
 			"PropertyInspectorPath": "ui/approval.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/actions/deny/key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/deny/key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"Name": "Send Prompt",
@@ -60,8 +99,15 @@
 			"Icon": "imgs/actions/prompt/icon",
 			"Tooltip": "Send a saved message to a thread, e.g. \"continue\" or \"run the tests\".",
 			"PropertyInspectorPath": "ui/prompt.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/actions/prompt/key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/prompt/key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"Name": "Stop",
@@ -69,8 +115,47 @@
 			"Icon": "imgs/actions/interrupt/icon",
 			"Tooltip": "Interrupt the most recently active run, or every running thread.",
 			"PropertyInspectorPath": "ui/interrupt.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/actions/interrupt/key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/interrupt/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Settle",
+			"UUID": "com.jmarbutt.t3codedeck.settle",
+			"Icon": "imgs/actions/settle/icon",
+			"Tooltip": "Settle a thread (move it out of the active list), or un-settle it.",
+			"PropertyInspectorPath": "ui/settle.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/settle/key",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Pin",
+			"UUID": "com.jmarbutt.t3codedeck.pin",
+			"Icon": "imgs/actions/pin/icon",
+			"Tooltip": "Pin or unpin a thread.",
+			"PropertyInspectorPath": "ui/pin.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/pin/key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"Name": "Approval Dial",
@@ -78,7 +163,9 @@
 			"Icon": "imgs/actions/approvalDial/icon",
 			"Tooltip": "Stream Deck+: turn to browse pending requests, press to approve, tap the screen to deny.",
 			"PropertyInspectorPath": "ui/connection.html",
-			"Controllers": ["Encoder"],
+			"Controllers": [
+				"Encoder"
+			],
 			"Encoder": {
 				"layout": "layouts/approval-dial.json",
 				"TriggerDescription": {
@@ -87,7 +174,11 @@
 					"Touch": "Deny"
 				}
 			},
-			"States": [{ "Image": "imgs/actions/approvalDial/key" }]
+			"States": [
+				{
+					"Image": "imgs/actions/approvalDial/key"
+				}
+			]
 		}
 	]
 }

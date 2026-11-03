@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Pin</title>
+		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+		<script src="common.js"></script>
+	</head>
+	<body>
+		<div id="t3-connection"></div>
+		<sdpi-item label="Thread">
+			<sdpi-select setting="target" default="active">
+				<option value="active">Most recently active</option>
+				<option value="slot">Nth most active</option>
+				<option value="pinnedSlot">Nth pinned</option>
+				<option value="specific">A specific thread</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Position">
+			<sdpi-select setting="slot" default="1">
+				<option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option>
+				<option value="4">4th</option><option value="5">5th</option><option value="6">6th</option>
+				<option value="7">7th</option><option value="8">8th</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Specific">
+			<sdpi-select setting="threadId" datasource="t3.threads" hot-reload placeholder="Pick a thread"></sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="On press">
+			<sdpi-select setting="behavior" default="toggle">
+				<option value="toggle">Toggle</option>
+				<option value="on">Always pin</option>
+				<option value="off">Always unpin</option>
+			</sdpi-select>
+		</sdpi-item>
+		<p style="color:#9aa0ab;font-size:8pt;margin:0 8px">Pinning a settled thread also un-settles it. “Nth pinned” follows the order of T3 Code’s pinned section.</p>
+	</body>
+</html>

@@ -11,6 +11,7 @@
 		<sdpi-item label="Show">
 			<sdpi-select setting="mode" default="slot">
 				<option value="slot">Nth most active thread</option>
+				<option value="pinnedSlot">Nth pinned thread</option>
 				<option value="pinned">A specific thread</option>
 			</sdpi-select>
 		</sdpi-item>
@@ -24,6 +25,13 @@
 		<sdpi-item label="Thread">
 			<sdpi-select setting="threadId" datasource="t3.threads" hot-reload placeholder="Pick a thread"></sdpi-select>
 		</sdpi-item>
-		<p style="color:#9aa0ab;font-size:8pt;margin:0 8px">“Nth most active” orders threads that need you first, then running, then most recently updated, so a column of these keys works as a live board. Press to open the thread; hold for a second to stop it.</p>
+		<sdpi-item label="Hold to">
+			<sdpi-select setting="holdAction" default="stop">
+				<option value="stop">Stop the run</option>
+				<option value="settle">Settle / un-settle</option>
+				<option value="pin">Pin / unpin</option>
+			</sdpi-select>
+		</sdpi-item>
+		<p style="color:#9aa0ab;font-size:8pt;margin:0 8px">“Nth most active” orders threads that need you first, then running, then most recently updated, and skips settled threads, so a column of these keys works as a live board. “Nth pinned” mirrors T3 Code’s pinned section. Press to open the thread; hold for a second for the hold action.</p>
 	</body>
 </html>

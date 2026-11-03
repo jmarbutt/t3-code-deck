@@ -110,6 +110,15 @@ const glyph = {
 		`<path d="M${cx - s} ${cy - s * 0.85} L${cx + s} ${cy} L${cx - s} ${cy + s * 0.85} L${cx - s * 0.55} ${cy} Z" fill="${c}"/>`,
 	plus: (cx: number, cy: number, s: number, c: string) =>
 		`<path d="M${cx} ${cy - s} V${cy + s} M${cx - s} ${cy} H${cx + s}" stroke="${c}" stroke-width="${s * 0.35}" stroke-linecap="round"/>`,
+	/** Push pin: round head, collar and needle, tilted 45°. */
+	pin: (cx: number, cy: number, s: number, c: string) =>
+		`<g transform="translate(${cx} ${cy}) rotate(45) scale(${s / 10})"><rect x="-4" y="-10" width="8" height="8" rx="2" fill="${c}"/><rect x="-7" y="-3" width="14" height="3" rx="1.5" fill="${c}"/><path d="M0 0 V10" stroke="${c}" stroke-width="2" stroke-linecap="round"/></g>`,
+	/** Settle: a tray with a downward arrow. */
+	settle: (cx: number, cy: number, s: number, c: string) =>
+		`<g transform="translate(${cx} ${cy}) scale(${s / 10})" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 2 V9 H10 V2"/><path d="M0 -10 V3 M-5 -2 L0 3 L5 -2"/></g>`,
+	/** Un-settle: a tray with an upward arrow. */
+	unsettle: (cx: number, cy: number, s: number, c: string) =>
+		`<g transform="translate(${cx} ${cy}) scale(${s / 10})" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 2 V9 H10 V2"/><path d="M0 4 V-9 M-5 -4 L0 -9 L5 -4"/></g>`,
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -135,6 +144,8 @@ export interface ThreadFace {
 	project?: string | undefined;
 	status: keyof typeof statusColor;
 	pendingCount?: number;
+	pinned?: boolean;
+	settled?: boolean;
 	/** Dim the key when the connection is down. */
 	stale?: boolean;
 }
@@ -143,9 +154,34 @@ export function threadKey(face: ThreadFace): string {
 	const color = face.stale ? palette.offline : statusColor[face.status];
 	const project = face.project ? textLines(wrap(face.project, 16, 1), { y: 32, size: 15, color: palette.muted, weight: 600 }) : "";
 	const title = textLines(wrap(face.title, 13, 3), { y: face.project ? 60 : 50, size: 18, lineHeight: 21 });
-	const label = face.stale ? "Offline" : statusLabel[face.status];
+	const label = face.stale ? "Offline" : face.settled && face.status === "idle" ? "Settled" : statusLabel[face.status];
 	const footer = `${glyph.dot(30, 124, 7, color)}${textLines([label], { y: 130, size: 16, color, weight: 700 }).replace(`x="${SIZE / 2}"`, `x="44"`).replace(`text-anchor="middle"`, `text-anchor="start"`)}`;
-	return svg(`${statusBar(color)}${project}${title}${footer}${badge(face.pendingCount ?? 0, palette.waiting)}`);
+	const pin = face.pinned ? glyph.pin(128, 26, 8, palette.muted) : "";
+	return svg(`${statusBar(color)}${project}${pin}${title}${footer}${badge(face.pendingCount ?? 0, palette.waiting)}`);
+}
+
+export type ThreadOp = "settle" | "unsettle" | "pin" | "unpin";
+
+const opLabel: Record<ThreadOp, string> = { settle: "Settle", unsettle: "Un-settle", pin: "Pin", unpin: "Unpin" };
+
+/** Settle / Pin keys: the operation a press performs, and the thread it applies to. */
+export function threadOpKey(face: { op: ThreadOp; thread?: string | undefined; stale?: boolean; flash?: "ok" | "error" | undefined }): string {
+	const enabled = !face.stale && !!face.thread;
+	const accent = !enabled ? palette.offline : face.op === "pin" || face.op === "unpin" ? palette.running : palette.ok;
+	const icon =
+		face.op === "pin"
+			? glyph.pin(72, 50, 22, accent)
+			: face.op === "unpin"
+				? `${glyph.pin(72, 50, 22, accent)}<path d="M50 28 L94 72" stroke="${palette.bg}" stroke-width="9" stroke-linecap="round"/><path d="M50 28 L94 72" stroke="${accent}" stroke-width="4" stroke-linecap="round"/>`
+				: face.op === "settle"
+					? glyph.settle(72, 50, 22, accent)
+					: glyph.unsettle(72, 50, 22, accent);
+	const bg = face.flash === "ok" ? palette.ok : face.flash === "error" ? palette.error : palette.bg;
+	const sub = face.stale ? "offline" : (face.thread ?? "no thread");
+	return svg(
+		`${icon}${textLines([opLabel[face.op]], { y: 102, size: 19, color: enabled ? palette.text : palette.muted })}${textLines(wrap(sub, 17, 2), { y: 121, size: 12, lineHeight: 14, color: palette.muted, weight: 500 })}`,
+		bg,
+	);
 }
 
 export function emptyThreadKey(message: string): string {

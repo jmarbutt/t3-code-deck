@@ -138,6 +138,18 @@ export class T3Connection implements T3Service {
 		await this.#dispatch({ type: "run.interrupt", commandId: randomUUID(), threadId: thread.id, runId: thread.activeRunId, holdQueue: true });
 	}
 
+	async setSettled(threadId: string, settled: boolean): Promise<void> {
+		await this.#dispatch(
+			settled
+				? { type: "thread.settle", commandId: randomUUID(), threadId }
+				: { type: "thread.unsettle", commandId: randomUUID(), threadId, reason: "user" },
+		);
+	}
+
+	async setPinned(threadId: string, pinned: boolean): Promise<void> {
+		await this.#dispatch({ type: pinned ? "thread.pin" : "thread.unpin", commandId: randomUUID(), threadId });
+	}
+
 	threadUrl(threadId: string): string | undefined {
 		if (!this.#environmentId) return undefined;
 		return `t3code://threads/${encodeURIComponent(this.#environmentId)}/${encodeURIComponent(threadId)}`;

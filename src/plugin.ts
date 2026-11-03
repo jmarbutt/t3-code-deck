@@ -1,10 +1,10 @@
 import streamDeck from "@elgato/streamdeck";
 
 import { ApprovalDialAction } from "./actions/dial";
-import { ApproveAction, ConnectionAction, DenyAction, InterruptAction, PromptAction, ThreadAction } from "./actions/keys";
+import { ApproveAction, ConnectionAction, DenyAction, InterruptAction, PinAction, PromptAction, SettleAction, ThreadAction } from "./actions/keys";
 import { T3Connection } from "./t3/client";
 import { DEFAULT_SERVER_URL, issueLocalToken } from "./t3/pairing";
-import { orderedThreads } from "./t3/selectors";
+import { pickerThreads } from "./t3/selectors";
 
 type GlobalSettings = {
 	serverUrl?: string;
@@ -85,9 +85,12 @@ streamDeck.ui.onSendToPlugin<{ event?: string }>(async (ev) => {
 				await streamDeck.ui.sendToPropertyInspector({ event: "t3.status", ok: false, text: error instanceof Error ? error.message : String(error) });
 			}
 		} else if (event === "t3.threads") {
-			const items = orderedThreads(t3.snapshot)
-				.slice(0, 100)
-				.map((t) => ({ label: t.projectName ? `${t.projectName} · ${t.title}` : t.title, value: t.id }));
+			const items = pickerThreads(t3.snapshot)
+				.slice(0, 150)
+				.map((t) => ({
+					label: `${t.pinned ? "📌 " : ""}${t.projectName ? `${t.projectName} · ` : ""}${t.title}${t.settled ? " (settled)" : ""}`,
+					value: t.id,
+				}));
 			await streamDeck.ui.sendToPropertyInspector({ event: "t3.threads", items });
 		}
 	} catch (error) {
@@ -119,6 +122,8 @@ streamDeck.actions.registerAction(new ApproveAction(t3));
 streamDeck.actions.registerAction(new DenyAction(t3));
 streamDeck.actions.registerAction(new PromptAction(t3));
 streamDeck.actions.registerAction(new InterruptAction(t3));
+streamDeck.actions.registerAction(new SettleAction(t3));
+streamDeck.actions.registerAction(new PinAction(t3));
 streamDeck.actions.registerAction(new ApprovalDialAction(t3));
 
 await streamDeck.connect();

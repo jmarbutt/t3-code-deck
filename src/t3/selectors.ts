@@ -5,11 +5,26 @@ const statusRank: Record<ThreadInfo["status"], number> = { waiting: 0, running: 
 /**
  * Threads ordered for the "Nth most active" key: threads that need the user first,
  * then running, then failed, then idle; most recently updated first within each group.
+ * Settled threads are left out unless they are running or waiting.
  */
 export function orderedThreads(snapshot: Snapshot): ThreadInfo[] {
 	return [...snapshot.threads.values()]
-		.filter((t) => !t.archived)
+		.filter((t) => !t.archived && (!t.settled || t.status === "running" || t.status === "waiting"))
 		.sort((a, b) => statusRank[a.status] - statusRank[b.status] || b.updatedAt - a.updatedAt);
+}
+
+/** Pinned threads in T3 Code's pinned-section order. */
+export function pinnedThreads(snapshot: Snapshot): ThreadInfo[] {
+	return [...snapshot.threads.values()]
+		.filter((t) => t.pinned && !t.archived)
+		.sort((a, b) => (a.pinOrder ?? "").localeCompare(b.pinOrder ?? "") || a.id.localeCompare(b.id));
+}
+
+/** Every listed thread for pickers: unsettled first, then settled, newest first. */
+export function pickerThreads(snapshot: Snapshot): ThreadInfo[] {
+	return [...snapshot.threads.values()]
+		.filter((t) => !t.archived)
+		.sort((a, b) => Number(a.settled) - Number(b.settled) || b.updatedAt - a.updatedAt);
 }
 
 /** The thread a "most recently active" key targets: the newest running or waiting thread, else the newest thread. */
