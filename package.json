@@ -19,7 +19,7 @@
   "dependencies": {
     "@elgato/streamdeck": "^3.0.4",
     "@elgato/utils": "^0.6.2",
-    "ws": "^8.22.1"
+    "ws": "^8.23.2"
   },
   "devDependencies": {
     "@elgato/cli": "^1.10.4",
